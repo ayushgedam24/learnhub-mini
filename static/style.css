@@ -1,0 +1,68 @@
+:root {
+  --bg: #f7f8fb;
+  --surface: #ffffff;
+  --text: #1b2236;
+  --muted: #5a6478;
+  --primary: #2c5fd6;
+  --primary-text: #ffffff;
+  --accent: #e8f0ff;
+  --border: #d9deea;
+  --ok: #17794a;
+  --error: #b42318;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #111625; --surface: #1a2135; --text: #e8ecf6; --muted: #a3adc2;
+    --primary: #6d93ff; --primary-text: #0b1020; --accent: #222c48; --border: #2f3a57;
+    --ok: #6fd69c; --error: #ff8a80;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #111625; --surface: #1a2135; --text: #e8ecf6; --muted: #a3adc2;
+  --primary: #6d93ff; --primary-text: #0b1020; --accent: #222c48; --border: #2f3a57;
+  --ok: #6fd69c; --error: #ff8a80;
+}
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Arial, Helvetica, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+.topbar { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; padding: 16px; background: var(--surface); border-bottom: 1px solid var(--border); }
+.topbar h1 { margin: 0; font-size: 1.4rem; }
+main { max-width: 1040px; margin: 0 auto; padding: 16px; }
+h2 { font-size: 1.25rem; margin: 0 0 12px; }
+h3 { font-size: 1rem; margin: 0 0 8px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px; margin-bottom: 20px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 12px; }
+.section-head p { margin: 0; color: var(--muted); }
+.auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 24px; }
+.stack { display: flex; flex-direction: column; gap: 10px; }
+label { display: flex; flex-direction: column; gap: 4px; font-size: 0.9rem; color: var(--muted); }
+input { font: inherit; padding: 9px 10px; border: 1px solid var(--border); border-radius: 8px; background: var(--bg); color: var(--text); min-width: 0; }
+button { font: inherit; padding: 9px 14px; border: 0; border-radius: 8px; background: var(--primary); color: var(--primary-text); cursor: pointer; align-self: flex-start; }
+button:hover { opacity: 0.9; }
+button.ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
+button:focus-visible, input:focus-visible { outline: 3px solid var(--primary); outline-offset: 2px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 16px; }
+.card { border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+.card p { margin: 0; color: var(--muted); }
+.card p.meta { font-size: 0.85rem; }
+.card button { margin-top: auto; }
+.card h3 { margin: 0; }
+.tag { font-size: 0.75rem; color: var(--primary); background: var(--accent); padding: 2px 8px; border-radius: 999px; align-self: flex-start; white-space: nowrap; }
+.tag.done { background: var(--ok); color: var(--bg); }
+.course { border: 1px solid var(--border); border-radius: 10px; padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.course-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+.course-head h3 { margin: 0; }
+.bar { height: 10px; border-radius: 999px; background: var(--border); overflow: hidden; }
+.bar span { display: block; height: 100%; background: var(--primary); transition: width 0.3s; }
+.videos { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
+.video { display: flex; flex-direction: column; gap: 8px; }
+.video iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 8px; background: #000; }
+.check { flex-direction: row; align-items: flex-start; gap: 8px; font-size: 0.9rem; color: var(--text); }
+.check input { margin-top: 3px; accent-color: var(--primary); }
+.meta { font-size: 0.85rem; color: var(--muted); margin: 0; }
+.message { min-height: 1.5em; margin: 0 0 12px; font-weight: bold; }
+.message.ok { color: var(--ok); }
+.message.error { color: var(--error); }
+@media (max-width: 560px) {
+  #search { width: 100%; }
+  .videos { grid-template-columns: 1fr; }
+}

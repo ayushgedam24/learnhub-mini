@@ -1,0 +1,4 @@
+learning.db
+__pycache__/
+*.pyc
+.git

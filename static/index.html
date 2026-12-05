@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LearnHub Mini</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <h1>LearnHub</h1>
+    <div id="user-bar" hidden>
+      <span id="user-name"></span>
+      <button id="logout" class="ghost" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main>
+    <p id="message" class="message" role="status" aria-live="polite"></p>
+
+    <section id="auth" class="panel" hidden>
+      <h2>Sign in to enroll and track progress</h2>
+      <div class="auth-grid">
+        <form id="login-form" class="stack">
+          <h3>Log in</h3>
+          <label>Email <input name="email" type="email" required autocomplete="email"></label>
+          <label>Password <input name="password" type="password" required autocomplete="current-password"></label>
+          <button type="submit">Log in</button>
+        </form>
+        <form id="register-form" class="stack">
+          <h3>Create account</h3>
+          <label>Name <input name="name" required autocomplete="name"></label>
+          <label>Email <input name="email" type="email" required autocomplete="email"></label>
+          <label>Password (8+ characters) <input name="password" type="password" minlength="8" required autocomplete="new-password"></label>
+          <button type="submit">Register</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="dashboard" class="panel" hidden>
+      <div class="section-head">
+        <h2>My learning</h2>
+        <p>Average progress: <strong id="avg">0%</strong></p>
+      </div>
+      <div id="enrolled" class="stack"></div>
+    </section>
+
+    <section class="panel">
+      <div class="section-head">
+        <h2>Course catalogue</h2>
+        <input id="search" type="search" placeholder="Search courses" aria-label="Search courses">
+      </div>
+      <div id="courses" class="grid"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
